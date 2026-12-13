@@ -1,0 +1,6 @@
+{
+  "name": "c919-exhibit",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./dist" },
+  "build": { "command": "node build-site.mjs" }
+}
