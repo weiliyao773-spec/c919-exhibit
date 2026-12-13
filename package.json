@@ -1,0 +1,15 @@
+{
+  "name": "c919-exhibit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:menu": "esbuild infinite-menu-entry.jsx --bundle --format=esm --minify --jsx=automatic --outfile=infinite-menu.bundle.js",
+    "build:cursor": "esbuild glow-cursor-entry.jsx --bundle --format=esm --minify --jsx=automatic --outfile=glow-cursor.bundle.js",
+    "build:star-border": "esbuild star-border-entry.jsx --bundle --format=esm --minify --jsx=automatic --outfile=star-border.bundle.js"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

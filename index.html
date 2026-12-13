@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>翼览无余 · C919</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./infinite-menu.bundle.css">
+<link rel="stylesheet" href="./glow-cursor.bundle.css">
+<link rel="stylesheet" href="./star-border.bundle.css">
+<script type="importmap">{"imports":{"three":"./libs/three.module.js"}}</script>
+<body>
+  <main id="exhibit" data-view="home">
+    <canvas id="plane" tabindex="0" aria-label="C919 三维模型。方向键旋转，正负号缩放，Home 重置。" aria-describedby="status"></canvas>
+    <header>
+      <button id="brand" aria-label="返回首页"><img src="./assets/logo.svg" alt="翼览无余"></button>
+      <nav aria-label="展览导航">
+        <a id="explore" href="#explore" aria-current="page">飞机探索</a>
+        <a id="structure" href="#structure">结构拆解</a>
+        <a href="#history">研制历程</a>
+        <a href="#flight">模拟飞行</a>
+        <a href="#media">新闻影像</a>
+      </nav>
+    </header>
+    <section class="intro">
+      <h1>C919</h1>
+      <p>中国大飞机</p>
+      <button class="primary" id="start" disabled>开始探索 <span aria-hidden="true">→</span></button>
+    </section>
+    <section class="structure-note" hidden>
+      <h1>结构拆解</h1>
+      <p>旋转模型，观察各部件的相对位置。</p>
+    </section>
+    <footer class="model-controls">
+      <p id="status" role="status">正在加载 C919 三维模型…</p>
+      <a id="local-preview" href="http://127.0.0.1:9190/" hidden>打开本地预览</a>
+      <div class="controls" aria-label="视角控制">
+        <button id="turn" data-model disabled>↻ 旋转</button>
+        <button id="closer" data-model disabled>＋ 放大</button>
+        <button id="farther" data-model disabled>－ 缩小</button>
+        <button id="reset" data-model disabled>重置视角</button>
+        <button id="assemble" hidden>返回整机</button>
+      </div>
+    </footer>
+    <div id="content" hidden></div>
+  </main>
+  <script>
+    const modelStatus = document.querySelector("#status");
+    if (location.protocol === "file:") {
+      modelStatus.textContent = "请在项目文件夹双击「启动预览.cmd」，加载三维模型。";
+      document.querySelector("#local-preview").hidden = false;
+      for (const button of document.querySelectorAll("header button")) button.disabled = true;
+    } else {
+      import("./pages.js");
+      import("./star-border.bundle.js").catch(error => console.warn("Star Border unavailable", error));
+      if (matchMedia("(any-hover: hover) and (any-pointer: fine)").matches) {
+        import("./glow-cursor.bundle.js").catch(error => console.warn("Glow Cursor unavailable", error));
+      }
+      import("./app.js").catch(error => {
+        modelStatus.textContent = "三维程序加载失败，请刷新页面重试。";
+        console.error(error);
+      });
+    }
+  </script>
+</body>
+</html>

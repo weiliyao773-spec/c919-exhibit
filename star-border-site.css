@@ -1,0 +1,8 @@
+:is(#start, .model-controls button, .sim-reset, .sim-pedals button, .media-watch, .media-list button, .history-video-link):has(> .star-border__light) {
+  position: relative;
+  isolation: isolate;
+}
+
+.infinite-menu__action:has(> .star-border__light) {
+  isolation: isolate;
+}
