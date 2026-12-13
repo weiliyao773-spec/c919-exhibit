@@ -2,6 +2,18 @@
 
 从一架完整的 C919 出发，旋转观察机身，切换拆解视图，再沿着时间轴回顾从总装下线到商业首航的过程。
 
+[![飞机探索 · 夕阳云海上空的 C919 整机](docs/screenshots/explore.jpg)](docs/screenshots/explore.jpg)
+
+## 展厅场景
+
+点击截图可查看 1600 × 900 原图。
+
+| 结构拆解 | 研制历程 |
+| :---: | :---: |
+| [![C919 机身与尾翼分离后的三维视图](docs/screenshots/structure.jpg)](docs/screenshots/structure.jpg) | [![从总装下线到商业首航的五个时间节点](docs/screenshots/history.jpg)](docs/screenshots/history.jpg) |
+| **模拟飞行** | **新闻影像** |
+| [![驾驶舱窗外的天空、飞行仪表和操作面板](docs/screenshots/flight.jpg)](docs/screenshots/flight.jpg) | [![新闻影像球与中国航展视频封面](docs/screenshots/media.jpg)](docs/screenshots/media.jpg) |
+
 ## 快速体验
 
 安装 [Node.js](https://nodejs.org/)，下载并解压仓库。Windows 用户双击 **启动预览.cmd**，保持预览窗口开启。其他系统在项目目录运行 `node server.mjs`，用浏览器打开 [本地展厅](http://127.0.0.1:9190/)。
